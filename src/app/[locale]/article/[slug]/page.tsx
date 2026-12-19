@@ -118,8 +118,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
       <ReadingProgress />
       <ViewCounter slug={slug} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }} />
 
       <article className="container-main max-w-4xl py-8 lg:py-12">
         {/* Breadcrumbs */}

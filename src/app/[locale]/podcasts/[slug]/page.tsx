@@ -72,7 +72,7 @@ export default async function PodcastEpisodePage({ params }: { params: Promise<{
 
   return (
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* الرأس */}
       <section className="relative overflow-hidden bg-lapis-950 py-12 text-white lg:py-16">

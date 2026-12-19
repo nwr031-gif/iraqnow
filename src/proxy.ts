@@ -16,7 +16,8 @@ async function isAdminCookieValid(request: NextRequest): Promise<boolean> {
   const token = request.cookies.get('iqn_admin')?.value
   if (!token) return false
   const salt = process.env.ADMIN_COOKIE_SECRET || 'iraqnow-admin-v1'
-  const password = process.env.ADMIN_PASSWORD || 'Noor07813415176@@'
+  const password = process.env.ADMIN_PASSWORD
+  if (!password) return false
   const data = new TextEncoder().encode(`${salt}::${password}`)
   const digest = await crypto.subtle.digest('SHA-256', data)
   const expected = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')

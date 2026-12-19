@@ -52,7 +52,7 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
 
   return (
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* الرأس */}
       <section className="relative overflow-hidden border-b border-line bg-[var(--background)] py-14 lg:py-20">

@@ -65,7 +65,7 @@ export default async function LatestPage({ params }: { params: Promise<{ locale:
 
   return (
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* الرأس */}
       <section className="border-b border-line bg-[var(--background)] py-10 lg:py-14">

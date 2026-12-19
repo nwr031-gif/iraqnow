@@ -29,6 +29,9 @@ export async function POST(request: NextRequest) {
   }
 
   const token = await expectedAdminToken()
+  if (!token) {
+    return NextResponse.json({ error: 'إعداد كلمة المرور مفقود في الخادم (ADMIN_PASSWORD)' }, { status: 500 })
+  }
   const res = NextResponse.json({ ok: true })
   res.cookies.set({
     name: ADMIN_COOKIE,

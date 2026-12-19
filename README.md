@@ -69,7 +69,7 @@ npx wrangler pages deploy pages-deploy --project-name=iraqnow --commit-dirty=tru
 
 ## محرك النشر الآلي (`ai-worker/`)
 
-Cloudflare Worker بجدولة كل 30 دقيقة:
+Cloudflare Worker بجدولة كل 10 دقائق (`*/10` في wrangler.toml):
 1. يقرأ 16 مصدر RSS (تدوير 6 مصادر/تشغيلة).
 2. يجمع القصص المتشابهة ويجلب النص الكامل (بحث مكثف).
 3. يكتب التقرير عبر NVIDIA NIM (`nemotron-3-super-120b`) مع احتياطي Cloudflare Workers AI.

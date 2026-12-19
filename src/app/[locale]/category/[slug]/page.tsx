@@ -114,7 +114,7 @@ export default async function CategoryPage({
 
   return (
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* رأس القسم */}
       <section className="relative overflow-hidden bg-lapis-950 py-14 text-white lg:py-20">

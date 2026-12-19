@@ -4,6 +4,16 @@
  */
 const { execSync } = require('child_process')
 const https = require('https')
+const fs = require('fs')
+const path = require('path')
+
+/* تحميل الأسرار من .env المحلي — لا قيم سرية مكتوبة في هذا الملف */
+try {
+  for (const line of fs.readFileSync(path.join(__dirname, '..', '.env'), 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)$/)
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2]
+  }
+} catch {}
 
 function req(hostname, path, method, headers, body, timeout = 90000) {
   return new Promise((r) => {
@@ -21,7 +31,9 @@ function req(hostname, path, method, headers, body, timeout = 90000) {
 
 async function opsOk(host) {
   try {
-    const l = await req(host, '/api/admin-login', 'POST', { 'Content-Type': 'application/json' }, { password: process.env.ADMIN_PASSWORD || 'Noor07813415176@@' })
+    const pw = process.env.ADMIN_PASSWORD
+    if (!pw) { console.error('ADMIN_PASSWORD غير معرّف — عيّنه في .env'); return false }
+    const l = await req(host, '/api/admin-login', 'POST', { 'Content-Type': 'application/json' }, { password: pw })
     if (l.s !== 200) return false
     const r = await req(host, '/api/admin/ops', 'POST', { 'Content-Type': 'application/json', Cookie: l.cookies }, { action: 'analyze' })
     return r.s === 200

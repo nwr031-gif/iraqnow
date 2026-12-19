@@ -31,8 +31,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 function safeHighlight(html: string | undefined, plain: string): string {
   const source = html && html.trim() ? html : plain || ''
   return source
-    .replace(/&/g, '&')
-    .replace(/<(?!\/?mark\b)/gi, '<')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/&lt;(\/?)mark&gt;/gi, '<$1mark>')
 }
 
 function timeAgo(dateStr?: string): string {

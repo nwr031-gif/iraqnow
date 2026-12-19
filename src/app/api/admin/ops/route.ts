@@ -9,11 +9,13 @@ import { logAudit } from '@/lib/audit'
 
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+/* مفتاح الخادم لل الكتابة (يتجاوز RLS، server-only) — يسقط للمفتاح العام إن غاب */
+const SB_ADMIN_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || SB_KEY
 const NIM_KEY = process.env.NIM_KEY || ''
 const NIM_MODEL = process.env.NIM_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b'
 const BASE = 'https://iraqnow.pages.dev'
 
-const H = { apikey: SB_KEY || '', Authorization: `Bearer ${SB_KEY || ''}`, 'Content-Type': 'application/json' }
+const H = { apikey: SB_ADMIN_KEY || '', Authorization: `Bearer ${SB_ADMIN_KEY || ''}`, 'Content-Type': 'application/json' }
 
 async function sbGet(p: string): Promise<any> {
   try {
@@ -197,7 +199,18 @@ async function actionGrowth() {
 }
 
 export async function POST(request: NextRequest) {
-  const perm = await requirePermission('dashboard.view')
+  /* حماية CSRF: يُسمح بالمصدر نفسه أو بترويسة Origin غائبة (عميل غير متصفح) */
+  const origin = request.headers.get('origin')
+  if (origin) {
+    try {
+      if (new URL(origin).host !== request.headers.get('host')) {
+        return NextResponse.json({ error: 'طلب من نطاق آخر مرفوض' }, { status: 403 })
+      }
+    } catch {
+      return NextResponse.json({ error: 'طلب من نطاق آخر مرفوض' }, { status: 403 })
+    }
+  }
+  const perm = await requirePermission('articles.edit.any')
   if (isErrorResponse(perm)) return perm
   try {
     const body = await request.json().catch(() => ({}))
@@ -207,6 +220,7 @@ export async function POST(request: NextRequest) {
     if (action === 'growth') return NextResponse.json(await actionGrowth())
     return NextResponse.json({ error: 'إجراء غير معروف' }, { status: 400 })
   } catch (error: any) {
-    return NextResponse.json({ error: String(error.message || error).slice(0, 200) }, { status: 500 })
+    console.error('[ops] فشل:', error)
+    return NextResponse.json({ error: 'فشلت العملية — راجع سجلات الخادم' }, { status: 500 })
   }
 }

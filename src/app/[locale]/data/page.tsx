@@ -96,7 +96,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div dir={dir} className="min-h-screen bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* الرأس */}
       <section className="border-b border-line bg-[var(--background)] py-12 lg:py-16">

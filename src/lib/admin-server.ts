@@ -10,7 +10,8 @@ export async function adminIsAuthed(): Promise<boolean> {
     const store = await cookies()
     const token = store.get(ADMIN_COOKIE)?.value
     if (!token) return false
-    return token === (await expectedAdminToken())
+    const expected = await expectedAdminToken()
+    return !!expected && token === expected
   } catch {
     return false
   }
